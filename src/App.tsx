@@ -1,39 +1,169 @@
-import { useEffect, useState } from "react";
-import type { Schema } from "../amplify/data/resource";
-import { generateClient } from "aws-amplify/data";
-
-const client = generateClient<Schema>();
+import { site } from "./content";
 
 function App() {
-  const [todos, setTodos] = useState<Array<Schema["Todo"]["type"]>>([]);
-
-  useEffect(() => {
-    client.models.Todo.observeQuery().subscribe({
-      next: (data) => setTodos([...data.items]),
-    });
-  }, []);
-
-  function createTodo() {
-    client.models.Todo.create({ content: window.prompt("Todo content") });
-  }
-
   return (
-    <main>
-      <h1>My todos</h1>
-      <button onClick={createTodo}>+ new</button>
-      <ul>
-        {todos.map((todo) => (
-          <li key={todo.id}>{todo.content}</li>
-        ))}
-      </ul>
-      <div>
-        🥳 App successfully hosted. Try creating a new todo.
-        <br />
-        <a href="https://docs.amplify.aws/react/start/quickstart/#make-frontend-updates">
-          Review next step of this tutorial.
-        </a>
-      </div>
-    </main>
+    <div className="page">
+      <header className="hero">
+        <p className="hero-eyebrow">Est. trading as sole trader since 2010</p>
+        <h1 className="hero-brand">{site.businessName}</h1>
+        <p className="hero-lead">{site.tagline}</p>
+        <div className="hero-actions">
+          <a
+            className="btn btn-primary"
+            href={site.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            See work on Instagram
+          </a>
+          <a className="btn btn-secondary" href={`mailto:${site.contactEmail}`}>
+            Get in touch
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <section className="section" aria-labelledby="about-heading">
+          <h2 id="about-heading" className="section-title">
+            About {site.ownerName}
+          </h2>
+          {site.intro.map((paragraph, index) => (
+            <p key={`intro-${index}`} className="section-text">
+              {paragraph}
+            </p>
+          ))}
+        </section>
+
+        <section className="section" aria-labelledby="services-heading">
+          <h2 id="services-heading" className="section-title">
+            What we do
+          </h2>
+          <ul className="services">
+            {site.services.map((service) => (
+              <li key={service}>{service}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="section" aria-labelledby="work-heading">
+          <h2 id="work-heading" className="section-title">
+            Example work
+          </h2>
+          <p className="section-text">
+            A selection of residential projects across Devon and Cornwall.
+            Locations are generalised to respect client privacy — fuller
+            photography is on Instagram.
+          </p>
+
+          <div className="projects">
+            {site.projects.map((project) => (
+              <article key={project.id} className="project">
+                <h3 className="project-title">{project.title}</h3>
+                <p className="project-area">{project.area}</p>
+                <p className="project-summary">{project.summary}</p>
+                <div
+                  className={
+                    project.images.length > 1
+                      ? "project-gallery"
+                      : "project-gallery project-gallery--single"
+                  }
+                >
+                  {project.images.map((image) => (
+                    <img
+                      key={image.src}
+                      src={image.src}
+                      alt={image.alt}
+                      loading="lazy"
+                    />
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="more-work">
+            <h3 className="more-work-title">Further completed schemes</h3>
+            <ul>
+              {site.moreProjects.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="section-note">
+            For day-to-day site photos and finished builds, follow{" "}
+            <a
+              href={site.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {site.instagramHandle}
+            </a>{" "}
+            on Instagram.
+          </p>
+        </section>
+
+        <section className="section section--related" aria-labelledby="homes-heading">
+          <h2 id="homes-heading" className="section-title">
+            AnchorPark Homes
+          </h2>
+          <p className="section-text">
+            Daniel is also founder of{" "}
+            <a
+              href={site.anchorParkHomes.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {site.anchorParkHomes.name}
+            </a>
+            , bringing quality new homes to Devon.
+          </p>
+          <a
+            className="btn btn-secondary"
+            href={site.anchorParkHomes.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit anchorparkhomes.co.uk
+          </a>
+        </section>
+
+        <section className="section section--contact" aria-labelledby="contact-heading">
+          <h2 id="contact-heading" className="section-title">
+            Contact
+          </h2>
+          <p className="section-text">
+            Ready to talk about a roof, extension, renovation or new build?
+          </p>
+          <ul className="contact-list">
+            <li>
+              <span>Email</span>{" "}
+              <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+            </li>
+            <li>
+              <span>Phone</span>{" "}
+              <a href={site.phoneHref}>{site.phoneDisplay}</a>
+            </li>
+            <li>
+              <span>Instagram</span>{" "}
+              <a
+                href={site.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {site.instagramHandle}
+              </a>
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <p>
+          {site.businessName} · {site.domain} · North Devon &amp; Cornwall
+        </p>
+      </footer>
+    </div>
   );
 }
 

@@ -1,25 +1,22 @@
-## AWS Amplify React+Vite Starter Template
+# DJM Roofing and Build
 
-This repository provides a starter template for creating applications using React+Vite and AWS Amplify, emphasizing easy setup for authentication, API, and database capabilities.
+Marketing site for **Daniel Martin** / DJM Roofing and Build — `djmbuild.co.uk`.
 
-## Overview
+Built from the [AWS Amplify Vite React template](https://github.com/aws-samples/amplify-vite-react-template) for Amplify Gen 2 hosting.
 
-This template equips you with a foundational React application integrated with AWS Amplify, streamlined for scalability and performance. It is ideal for developers looking to jumpstart their project with pre-configured AWS services like Cognito, AppSync, and DynamoDB.
+## Local development
 
-## Features
+```bash
+npm install
+npm run dev
+```
 
-- **Authentication**: Setup with Amazon Cognito for secure user authentication.
-- **API**: Ready-to-use GraphQL endpoint with AWS AppSync.
-- **Database**: Real-time database powered by Amazon DynamoDB.
+## Deploy to Amplify
 
-## Deploying to AWS
+1. Connect this GitHub repo in the Amplify Console (Gen 2).
+2. Keep the included `amplify.yml` (pipeline-deploy + Vite `dist`).
+3. Add custom domain **djmbuild.co.uk** in Amplify → Hosting → Custom domains.
 
-For detailed instructions on deploying your application, refer to the [deployment section](https://docs.amplify.aws/react/start/quickstart/#deploy-a-fullstack-app-to-aws) of our documentation.
+## Content
 
-## Security
-
-See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more information.
-
-## License
-
-This library is licensed under the MIT-0 License. See the LICENSE file.
+Site copy and example projects live in `src/content.ts`. Work photos are in `public/work/`.

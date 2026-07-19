@@ -2,6 +2,7 @@
 export const site = {
   businessName: "DJM Roofing and Build",
   domain: "djmbuild.co.uk",
+  established: "2003",
   tagline:
     "New builds, roofs, extensions and renovations across Devon and Cornwall — craftsmanship you can trust.",
   ownerName: "Daniel Martin",
@@ -15,7 +16,7 @@ export const site = {
     url: "https://anchorparkhomes.co.uk",
   },
   intro: [
-    "Daniel Martin has been working in the industry for 25 years, delivering new builds, renovations, extensions and roofing through his sole-trader business DJM Roofing and Build.",
+    "Daniel Martin has been working in the industry for over 25 years, delivering new builds, renovations, extensions and roofing through his sole-trader business DJM Roofing and Build (est. 2003).",
     "From full house builds to complex multi-storey extensions, Daniel leads teams on site and sees projects through from groundworks to finish — reliable, skilled carpentry and general building across North Devon and North Cornwall.",
   ],
   services: [

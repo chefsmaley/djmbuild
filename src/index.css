@@ -64,6 +64,15 @@ a:hover {
   margin: 0 auto;
 }
 
+.hero-eyebrow {
+  margin: 0.85rem 0 0;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

@@ -11,6 +11,7 @@ function App() {
           width={540}
           height={178}
         />
+        <p className="hero-eyebrow">Est. {site.established}</p>
         <h1 className="visually-hidden">{site.businessName}</h1>
         <p className="hero-lead">{site.tagline}</p>
         <div className="hero-actions">
@@ -169,7 +170,8 @@ function App() {
 
       <footer className="footer">
         <p>
-          {site.businessName} · {site.domain} · North Devon &amp; Cornwall
+          {site.businessName} · Est. {site.established} · {site.domain} · North
+          Devon &amp; Cornwall
         </p>
       </footer>
     </div>

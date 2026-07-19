@@ -35,22 +35,22 @@ export const site = {
         "Full roof replacement together with porch and extension works on a residential house — shown from scaffolding and open roof structure through to the finished slate roof and painted exterior. Client references available on request.",
       images: [
         {
-          src: "/work/foxhole-progress-front.jpg",
+          src: "/work/foxhole-during-construction1.png",
           alt: "House under scaffolding during roof replacement",
           caption: "During construction",
         },
         {
-          src: "/work/foxhole-progress-rear.jpg",
+          src: "/work/foxhole-during-construction2.png",
           alt: "Open roof structure and rafters during rebuild",
           caption: "During construction",
         },
         {
-          src: "/work/foxhole-complete-front.jpg",
+          src: "/work/foxhole-overview.png",
           alt: "Finished house with new slate roof and porch",
           caption: "Completed",
         },
         {
-          src: "/work/foxhole-complete-rear.jpg",
+          src: "/work/foxhole-completed-project.png",
           alt: "Finished rear elevation with new roof and porch",
           caption: "Completed",
         },

@@ -4,8 +4,14 @@ function App() {
   return (
     <div className="page">
       <header className="hero">
-        <p className="hero-eyebrow">Est. trading as sole trader since 2010</p>
-        <h1 className="hero-brand">{site.businessName}</h1>
+        <img
+          className="hero-logo"
+          src="/logo.png"
+          alt="DJM Roof &amp; Build"
+          width={540}
+          height={178}
+        />
+        <h1 className="visually-hidden">{site.businessName}</h1>
         <p className="hero-lead">{site.tagline}</p>
         <div className="hero-actions">
           <a

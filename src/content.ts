@@ -28,6 +28,35 @@ export const site = {
   ],
   projects: [
     {
+      id: "complete-roof",
+      title: "Complete roof replacement & extension",
+      area: "Near Halwill, Devon",
+      summary:
+        "Full roof replacement together with porch and extension works on a residential house — shown from scaffolding and open roof structure through to the finished slate roof and painted exterior. Client references available on request.",
+      images: [
+        {
+          src: "/work/foxhole-progress-front.jpg",
+          alt: "House under scaffolding during roof replacement",
+          caption: "During construction",
+        },
+        {
+          src: "/work/foxhole-progress-rear.jpg",
+          alt: "Open roof structure and rafters during rebuild",
+          caption: "During construction",
+        },
+        {
+          src: "/work/foxhole-complete-front.jpg",
+          alt: "Finished house with new slate roof and porch",
+          caption: "Completed",
+        },
+        {
+          src: "/work/foxhole-complete-rear.jpg",
+          alt: "Finished rear elevation with new roof and porch",
+          caption: "Completed",
+        },
+      ],
+    },
+    {
       id: "bungalow-extension",
       title: "Bungalow extension & remodel",
       area: "Near Holsworthy, Devon",
@@ -37,10 +66,12 @@ export const site = {
         {
           src: "/work/bean-progress.jpg",
           alt: "Bungalow extension under construction with scaffolding",
+          caption: "During construction",
         },
         {
           src: "/work/bean-complete.jpg",
           alt: "Completed single-storey bungalow extension",
+          caption: "Completed",
         },
       ],
     },
@@ -54,6 +85,12 @@ export const site = {
         {
           src: "/work/isherwood-progress.jpg",
           alt: "Timber-clad house extension under scaffolding",
+          caption: "During construction",
+        },
+        {
+          src: "/work/isherwood-exterior.jpg",
+          alt: "Extension cladding and blockwork underway",
+          caption: "During construction",
         },
       ],
     },
@@ -67,10 +104,12 @@ export const site = {
         {
           src: "/work/vincent-progress-a.jpg",
           alt: "Two-storey farmhouse extension in progress",
+          caption: "During construction",
         },
         {
           src: "/work/vincent-structure.jpg",
           alt: "Roof structure being built on residential extension",
+          caption: "During construction",
         },
       ],
     },

@@ -50,8 +50,9 @@ function App() {
             Example work
           </h2>
           <p className="section-text">
-            A selection of residential projects across Devon and Cornwall.
-            Locations are generalised to respect client privacy — fuller
+            A selection of residential projects across Devon and Cornwall —
+            shown during construction and, where available, completed.
+            Locations are generalised to respect client privacy; fuller
             photography is on Instagram.
           </p>
 
@@ -63,18 +64,20 @@ function App() {
                 <p className="project-summary">{project.summary}</p>
                 <div
                   className={
-                    project.images.length > 1
-                      ? "project-gallery"
-                      : "project-gallery project-gallery--single"
+                    project.images.length > 2
+                      ? "project-gallery project-gallery--quad"
+                      : project.images.length > 1
+                        ? "project-gallery"
+                        : "project-gallery project-gallery--single"
                   }
                 >
                   {project.images.map((image) => (
-                    <img
-                      key={image.src}
-                      src={image.src}
-                      alt={image.alt}
-                      loading="lazy"
-                    />
+                    <figure key={image.src} className="project-figure">
+                      <img src={image.src} alt={image.alt} loading="lazy" />
+                      {"caption" in image && image.caption ? (
+                        <figcaption>{image.caption}</figcaption>
+                      ) : null}
+                    </figure>
                   ))}
                 </div>
               </article>
